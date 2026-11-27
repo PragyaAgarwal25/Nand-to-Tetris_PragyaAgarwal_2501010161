@@ -1,0 +1,79 @@
+(START)
+    @KBD
+    D=M
+    @DRAW
+    D;JGT
+    @CLEAR
+    0;JMP
+
+(DRAW)
+    @18336
+    D=A
+    @address
+    M=D
+    @20
+    D=A
+    @rows
+    M=D
+
+(DRAWLOOP)
+    @address
+    A=M
+    M=-1
+    @address
+    D=M
+    @1
+    D=D+A
+    @address2
+    M=D
+    @address2
+    A=M
+    M=-1
+    @address
+    D=M
+    @32
+    D=D+A
+    @address
+    M=D
+    @rows
+    MD=M-1
+    @DRAWLOOP
+    D;JGT
+    @START
+    0;JMP
+
+(CLEAR)
+    @18336
+    D=A
+    @address
+    M=D
+    @20
+    D=A
+    @rows
+    M=D
+
+(CLEARLOOP)
+    @address
+    A=M
+    M=0
+    @address
+    D=M
+    @1
+    D=D+A
+    @address2
+    M=D
+    @address2
+    A=M
+    M=0
+    @address
+    D=M
+    @32
+    D=D+A
+    @address
+    M=D
+    @rows
+    MD=M-1
+    @CLEARLOOP
+    D;JGT
+    @START
+    0;JMP

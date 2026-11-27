@@ -1,0 +1,5 @@
+@2
+D=A
+INVALID_COMMAND
+@0
+M=D
